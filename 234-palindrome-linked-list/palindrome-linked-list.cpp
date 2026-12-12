@@ -11,32 +11,31 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-       ListNode* slow = head;
-       ListNode* fast = head;
-       while(fast!=NULL && fast->next !=NULL){
-        slow= slow->next;
-        fast = fast->next->next;
-       }
-       ListNode * prev = NULL;
-       ListNode * next = NULL;
+        ListNode * slow = head;
+        ListNode * fast = head;
+        while(fast!= NULL && fast->next!=NULL){
+           slow = slow->next;
+           fast = fast->next->next;
+        }
+        if(fast!=NULL){
+            slow = slow->next;
+        }
 
+        ListNode * prev = nullptr;
+       ListNode * next = nullptr;
        while(slow!=NULL){
         next = slow->next;
         slow->next = prev;
         prev = slow;
         slow = next;
        }
-       ListNode * left = head;
-       ListNode * right = prev;
-       while(right!=NULL){
-        if(left->val!= right->val){
+       ListNode * curr = head;
+       while(prev != NULL){
+        if(prev->val != curr->val){
             return false;
-
-            
         }
-        left = left->next;
-            right = right->next;
-        
+        prev = prev->next;
+        curr=curr->next;
        }
        return true;
     }
