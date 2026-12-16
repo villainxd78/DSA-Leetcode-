@@ -10,7 +10,7 @@ public:
         }
 
         for(int len = 2;len<= n;len++){
-            for(int st = 0;st<=n-len;st++){
+            for(int st = 0;st<n-len+1;st++){
                 int end = len+st-1;
 
                 if(s[st]==s[end]){
