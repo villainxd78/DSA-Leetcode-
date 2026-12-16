@@ -1,7 +1,7 @@
 class Solution {
 public:
      int mem(int st, int end ,string &s,vector<vector<int>>&dp){
-        int n = s.size();
+    
           if(st == end){
             return 1;
           }
