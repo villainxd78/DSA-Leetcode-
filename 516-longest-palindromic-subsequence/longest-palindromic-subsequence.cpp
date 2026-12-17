@@ -1,26 +1,23 @@
 class Solution {
 public:
+     
     int longestPalindromeSubseq(string s) {
-        int n= s.size();
-        
+        int n = s.size();
+        string s2 = s;
+        reverse(s2.begin(),s2.end());
         vector<vector<int>>dp(n+1,vector<int>(n+1,0));
-
-        for(int i = 0;i<n;i++){
-            dp[i][i] = 1;
-        }
-
-        for(int len = 2;len<= n;len++){
-            for(int st = 0;st<n-len+1;st++){
-                int end = len+st-1;
-
-                if(s[st]==s[end]){
-                    dp[st][end] = 2 + dp[st+1][end-1];
-                }else{
-                    dp[st][end] = max(dp[st+1][end],dp[st][end-1]);
-                }
-
+         
+         for(int i = 1;i<n+1;i++){
+            for(int j = 1;j<n+1;j++){
+                 if(s[i-1]==s2[j-1]){
+                    dp[i][j] = 1+dp[i-1][j-1];
+                 }else{
+                    dp[i][j] = max(dp[i-1][j],dp[i][j-1]);
+                 }
             }
-        }
-        return dp[0][n-1];
+         }
+         return dp[n][n];
+
+
     }
 };
