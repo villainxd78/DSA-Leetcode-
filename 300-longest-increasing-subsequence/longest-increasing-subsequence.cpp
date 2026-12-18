@@ -1,22 +1,21 @@
 class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
-        int n = nums.size();
-        unordered_set<int>s(nums.begin(),nums.end());
-        vector<int>nums2(s.begin(),s.end());
-        sort(nums2.begin(),nums2.end());
-        int m = nums2.size();
-        vector<vector<int>>dp(n+1,vector<int>(m+1,0));
+        int n= nums.size();
+        vector<vector<int>>dp(n+1,vector<int>(n+1,0));
 
-        for(int i = 1;i<n+1;i++){
-            for(int j = 1;j<m+1;j++){
-                if(nums[i-1]==nums2[j-1]){
-                 dp[i][j] = dp[i-1][j-1]+1;
-                }else{
-                    dp[i][j] = max(dp[i][j-1],dp[i-1][j]);
-                }
+        for(int curr = n-1;curr>=0;curr--){
+            for(int prev = curr-1;prev>=-1;prev--){
+                 int take = 0;
+                 if(prev== -1 || nums[curr]>nums[prev])
+                    take = 1 + dp[curr+1][curr+1];
+                 
+                    int noTtake = 0;
+                    noTtake = 0 + dp[curr+1][prev+1];
+                 
+                 dp[curr][prev+1] = max(take,noTtake);
             }
         }
-        return dp[n][m];
+        return dp[0][0];
     }
 };
