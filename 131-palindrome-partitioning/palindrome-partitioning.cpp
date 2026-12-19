@@ -10,7 +10,7 @@ public:
         }
         return true;
   }
-   void solve( int idx ,string &s,vector<string>path,vector<vector<string>>&ans){
+   void solve( int idx ,string &s,vector<string>&path,vector<vector<string>>&ans){
      int n = s.size();
        if(idx == n){
         ans.push_back(path);
