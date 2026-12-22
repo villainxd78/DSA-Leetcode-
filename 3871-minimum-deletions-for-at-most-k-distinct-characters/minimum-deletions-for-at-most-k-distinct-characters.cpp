@@ -3,7 +3,6 @@ public:
     int minDeletion(string s, int k) {
         vector<int> count(26);
 
-sort(count.begin(), count.end());
         int ans = 0;
 
         for(int i = 0 ;i<s.size();i++){
