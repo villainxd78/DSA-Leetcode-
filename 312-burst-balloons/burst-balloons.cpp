@@ -3,7 +3,7 @@ public:
     int rec(int left,int right,vector<int>&nums,vector<vector<int>>&dp){
         int n = nums.size();
         if(left > right){
-    return 0;
+         return 0;
 }
         int ans = 0;
         if(dp[left][right] != -1){
@@ -34,7 +34,7 @@ public:
     int maxCoins(vector<int>& nums) {
        
         int n = nums.size();
-        vector<vector<int>>dp(n+1,vector<int>(n+1,-1));
+        vector<vector<int>>dp(n,vector<int>(n,-1));
         return rec(0,n-1,nums,dp);
     }
 };
